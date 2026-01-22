@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Timeline - Posts{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>🌟 Timeline de Posts</h2>
+    <a href="{{ url_for('create') }}" class="btn btn-primary">+ Criar Novo Post</a>
+</div>
+
+<!-- Lista de posts -->
+{% if posts %}
+    <div class="posts-container">
+        {% for post in posts %}
+        <article class="post-card">
+            <div class="post-header">
+                <h3>{{ post.title }}</h3>
+                <span class="post-date">{{ post.created_at.strftime('%d/%m/%Y às %H:%M') }}</span>
+            </div>
+            
+            <div class="post-content">
+                <p>{{ post.content }}</p>
+            </div>
+            
+            <div class="post-actions">
+                <a href="{{ url_for('edit', post_id=post.id) }}" class="btn btn-secondary">✏️ Editar</a>
+                <a href="{{ url_for('delete', post_id=post.id) }}" 
+                   class="btn btn-danger" 
+                   onclick="return confirm('Tem certeza que deseja deletar este post?')">
+                   🗑️ Deletar
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <p>📭 Nenhum post encontrado.</p>
+        <p>Crie seu primeiro post clicando no botão acima!</p>
+    </div>
+{% endif %}
+{% endblock %}

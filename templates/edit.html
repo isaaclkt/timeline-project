@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Post{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>✏️ Editar Post</h2>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('edit', post_id=post.id) }}">
+        <div class="form-group">
+            <label for="title">Título do Post</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                value="{{ post.title }}"
+                required
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="content">Conteúdo</label>
+            <textarea 
+                id="content" 
+                name="content" 
+                rows="10"
+                required
+            >{{ post.content }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Salvar Alterações</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">❌ Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

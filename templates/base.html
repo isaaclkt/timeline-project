@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Timeline App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>📝 Timeline Web Application</h1>
+            <p class="version">v1.0 - Basic Timeline</p>
+        </div>
+    </header>
+
+    <!-- Conteúdo principal (cada página vai inserir aqui) -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Timeline Project | Desenvolvido como portfólio</p>
+        </div>
+    </footer>
+</body>
+</html>

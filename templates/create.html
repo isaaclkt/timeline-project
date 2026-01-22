@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Criar Post{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>✍️ Criar Novo Post</h2>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('create') }}">
+        <div class="form-group">
+            <label for="title">Título do Post</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                placeholder="Digite o título do post"
+                required
+                maxlength="200"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="content">Conteúdo</label>
+            <textarea 
+                id="content" 
+                name="content" 
+                rows="10"
+                placeholder="Digite o conteúdo do post..."
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Publicar Post</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">❌ Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
