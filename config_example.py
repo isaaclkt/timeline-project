@@ -1,4 +1,3 @@
-# config.example.py
 # Arquivo de exemplo - copie para config.py e configure suas credenciais
 
 DB_CONFIG = {

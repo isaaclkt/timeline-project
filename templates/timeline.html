@@ -4,11 +4,35 @@
 
 {% block content %}
 <div class="page-header">
-    <h2>🌟 Timeline de Posts</h2>
+    <div class="page-header-left">
+        <h2>🌟 Timeline de Posts</h2>
+        <span class="post-count">{{ posts|length }} post(s) encontrado(s)</span>
+    </div>
     <a href="{{ url_for('create') }}" class="btn btn-primary">+ Criar Novo Post</a>
 </div>
 
-<!-- Lista de posts -->
+<div class="search-container">
+    <form method="GET" action="{{ url_for('index') }}" class="search-form">
+        <input 
+            type="text" 
+            name="search" 
+            placeholder="🔍 Buscar posts por título ou conteúdo..."
+            value="{{ search_query if search_query else '' }}"
+            class="search-input"
+        >
+        <button type="submit" class="btn btn-search">Buscar</button>
+        {% if search_query %}
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">Limpar</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if search_query %}
+    <div class="search-result-info">
+        Resultados para: <strong>"{{ search_query }}"</strong>
+    </div>
+{% endif %}
+
 {% if posts %}
     <div class="posts-container">
         {% for post in posts %}
@@ -35,8 +59,13 @@
     </div>
 {% else %}
     <div class="empty-state">
-        <p>📭 Nenhum post encontrado.</p>
-        <p>Crie seu primeiro post clicando no botão acima!</p>
+        {% if search_query %}
+            <p>🔍 Nenhum post encontrado para "{{ search_query }}"</p>
+            <p>Tente outro termo de busca ou <a href="{{ url_for('index') }}">veja todos os posts</a></p>
+        {% else %}
+            <p>📭 Nenhum post encontrado.</p>
+            <p>Crie seu primeiro post clicando no botão acima!</p>
+        {% endif %}
     </div>
 {% endif %}
 {% endblock %}
